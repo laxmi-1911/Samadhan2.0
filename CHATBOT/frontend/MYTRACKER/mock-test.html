@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Test - Competitive Exam Practice</title>
+    <link rel="stylesheet" href="quiz-tracker.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <button class="nav-btn" onclick="window.location.href='study-home.html'">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" onclick="window.open('jeequiz.html', '_blank')">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Quiz</span>
+                </button>
+                <button class="nav-btn active">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Mock Test</span>
+                </button>
+                <button class="nav-btn" onclick="window.open('chat.html', '_blank')">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Chat</span>
+                </button>
+            </div>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exam Selection Section -->
+        <section id="exam-selection" class="exam-selection-section">
+            <div class="container">
+                <h1 class="main-title">Choose Your Exam</h1>
+                <p class="main-subtitle">Select an exam to start your mock test with previous year questions</p>
+                
+                <div class="exam-buttons-grid">
+                    <button class="exam-btn" data-exam="upsc" onclick="selectExam('upsc')">
+                        <div class="exam-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>UPSC Exam Test</h3>
+                        <p>Civil Services Preliminary & Mains</p>
+                        <div class="exam-stats">
+                            <span><i class="fas fa-question"></i> 200 Questions</span>
+                            <span><i class="fas fa-clock"></i> 2 Hours</span>
+                        </div>
+                    </button>
+
+                    <button class="exam-btn" data-exam="jee" onclick="selectExam('jee')">
+                        <div class="exam-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3>JEE Exam Test</h3>
+                        <p>Joint Entrance Examination</p>
+                        <div class="exam-stats">
+                            <span><i class="fas fa-question"></i> 90 Questions</span>
+                            <span><i class="fas fa-clock"></i> 3 Hours</span>
+                        </div>
+                    </button>
+
+                    <button class="exam-btn" data-exam="gate" onclick="selectExam('gate')">
+                        <div class="exam-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>GATE Exam Test</h3>
+                        <p>Graduate Aptitude Test in Engineering</p>
+                        <div class="exam-stats">
+                            <span><i class="fas fa-question"></i> 65 Questions</span>
+                            <span><i class="fas fa-clock"></i> 3 Hours</span>
+                        </div>
+                    </button>
+
+                    <button class="exam-btn" data-exam="amcat" onclick="selectExam('amcat')">
+                        <div class="exam-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>AMCAT Exam Test</h3>
+                        <p>Aspiring Minds Computer Adaptive Test</p>
+                        <div class="exam-stats">
+                            <span><i class="fas fa-question"></i> 100 Questions</span>
+                            <span><i class="fas fa-clock"></i> 2 Hours</span>
+                        </div>
+                    </button>
+
+                    <button class="exam-btn" data-exam="neet" onclick="selectExam('neet')">
+                        <div class="exam-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>NEET Exam Test</h3>
+                        <p>National Eligibility cum Entrance Test</p>
+                        <div class="exam-stats">
+                            <span><i class="fas fa-question"></i> 180 Questions</span>
+                            <span><i class="fas fa-clock"></i> 3 Hours</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mock Test Section -->
+        <section id="mock-test" class="mock-test-section" style="display: none;">
+            <div class="container">
+                <div class="test-header">
+                    <div class="test-info">
+                        <h2 id="test-title">Mock Test</h2>
+                        <p id="test-subtitle">Previous Year Questions</p>
+                    </div>
+                    <div class="test-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">00:00:00</span>
+                    </div>
+                </div>
+
+                <div class="test-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="current-question">1</span> / <span id="total-questions">10</span>
+                    </div>
+                </div>
+
+                <!-- Question Timer (30 second minimum) -->
+                <div class="question-timer-container">
+                    <div class="question-timer">
+                        <i class="fas fa-stopwatch"></i>
+                        <span id="question-timer">30</span>
+                        <span class="timer-label">seconds</span>
+                    </div>
+                    <div class="timer-status" id="timer-status">Minimum time required</div>
+                </div>
+
+                <div class="test-content">
+                    <div class="question-container">
+                        <div class="question-header">
+                            <h3 id="question-text">Question will appear here</h3>
+                            <div class="question-meta">
+                                <span id="question-type">MCQ</span>
+                                <span id="question-marks">+4, -1</span>
+                                <span id="question-subject" class="question-subject" style="display: none;"></span>
+                            </div>
+                        </div>
+
+                        <div class="options-container" id="options-container">
+                            <!-- Options will be dynamically generated -->
+                        </div>
+
+                        <div class="question-navigation">
+                            <button class="nav-btn prev-btn" id="prev-btn" onclick="previousQuestion()">
+                                <i class="fas fa-arrow-left"></i>
+                                Previous
+                            </button>
+                            <button class="nav-btn next-btn" id="next-btn" onclick="nextQuestion()">
+                                Next
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button class="nav-btn submit-btn" id="submit-btn" onclick="submitTest()" style="display: none;">
+                                <i class="fas fa-check"></i>
+                                Submit Test
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="results-section" style="display: none;">
+            <div class="container">
+                <div class="results-header">
+                    <h2>Test Results & Time Analysis</h2>
+                    <p id="exam-name">Exam Name</p>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>Score</h3>
+                        <div class="result-value" id="score">0/100</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <h3>Percentage</h3>
+                        <div class="result-value" id="percentage">0%</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Time Taken</h3>
+                        <div class="result-value" id="time-taken">00:00:00</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Average Time</h3>
+                        <div class="result-value" id="avg-time">00:00</div>
+                    </div>
+                </div>
+
+                <!-- Detailed Time Analysis -->
+                <div class="time-analysis">
+                    <h3>Detailed Time Analysis</h3>
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h4>Fastest Question</h4>
+                            <div class="analysis-value" id="fastest-time">--</div>
+                        </div>
+                        <div class="analysis-card">
+                            <h4>Slowest Question</h4>
+                            <div class="analysis-value" id="slowest-time">--</div>
+                        </div>
+                        <div class="analysis-card">
+                            <h4>Questions Under 30s</h4>
+                            <div class="analysis-value" id="under-30s">0</div>
+                        </div>
+                        <div class="analysis-card">
+                            <h4>Questions Over 2min</h4>
+                            <div class="analysis-value" id="over-2min">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question-wise Timing Table -->
+                <div class="timing-table-container">
+                    <h3>Question-wise Timing Breakdown</h3>
+                    <div class="table-wrapper">
+                        <table class="timing-table" id="timing-table">
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Time Taken</th>
+                                    <th>Status</th>
+                                    <th>Difficulty</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timing-table-body">
+                                <!-- Rows will be dynamically generated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn-primary" onclick="retakeTest()">
+                        <i class="fas fa-redo"></i>
+                        Retake Test
+                    </button>
+                    <button class="btn-secondary" onclick="backToExams()">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Exams
+                    </button>
+                    <button class="btn-tertiary" onclick="downloadReport()">
+                        <i class="fas fa-download"></i>
+                        Download Report
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Study Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="mock-test.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Checker AI - User Experience Feedback</title>
+    <link rel="stylesheet" href="mood-checker.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <button class="nav-btn" onclick="window.location.href='quiz-tracker.html'">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Quiz Tracker</span>
+                </button>
+                <button class="nav-btn" onclick="window.location.href='mock-test.html'">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Mock Test</span>
+                </button>
+                <button class="nav-btn active">
+                    <i class="fas fa-heart"></i>
+                    <span>Mood Checker</span>
+                </button>
+            </div>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section id="welcome-section" class="welcome-section">
+            <div class="container">
+                <div class="welcome-content">
+                    <div class="mood-emoji">
+                        <i class="fas fa-smile-beam"></i>
+                    </div>
+                    <h1 class="main-title">How was your experience?</h1>
+                    <p class="main-subtitle">Help us improve your learning journey by sharing your feedback</p>
+                    <button class="start-feedback-btn" onclick="startFeedback()">
+                        <i class="fas fa-comment-dots"></i>
+                        Share Your Experience
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mood Selection Section -->
+        <section id="mood-selection" class="mood-selection-section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How are you feeling about your quiz experience?</h2>
+                    <p>Select the mood that best describes your current experience</p>
+                </div>
+
+                <div class="mood-grid">
+                    <div class="mood-card" data-mood="excellent" onclick="selectMood('excellent')">
+                        <div class="mood-emoji">😍</div>
+                        <h3>Excellent</h3>
+                        <p>Amazing experience!</p>
+                    </div>
+
+                    <div class="mood-card" data-mood="good" onclick="selectMood('good')">
+                        <div class="mood-emoji">😊</div>
+                        <h3>Good</h3>
+                        <p>Pretty satisfied</p>
+                    </div>
+
+                    <div class="mood-card" data-mood="neutral" onclick="selectMood('neutral')">
+                        <div class="mood-emoji">😐</div>
+                        <h3>Neutral</h3>
+                        <p>It was okay</p>
+                    </div>
+
+                    <div class="mood-card" data-mood="frustrated" onclick="selectMood('frustrated')">
+                        <div class="mood-emoji">😤</div>
+                        <h3>Frustrated</h3>
+                        <p>Had some issues</p>
+                    </div>
+
+                    <div class="mood-card" data-mood="disappointed" onclick="selectMood('disappointed')">
+                        <div class="mood-emoji">😞</div>
+                        <h3>Disappointed</h3>
+                        <p>Not what I expected</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Feedback Section -->
+        <section id="detailed-feedback" class="detailed-feedback-section" style="display: none;">
+            <div class="container">
+                <div class="feedback-form">
+                    <div class="form-header">
+                        <h2>Tell us more about your experience</h2>
+                        <p>Your detailed feedback helps us improve the platform</p>
+                    </div>
+
+                    <form id="feedbackForm">
+                        <!-- Overall Rating -->
+                        <div class="form-group">
+                            <label>Overall Rating</label>
+                            <div class="rating-container">
+                                <div class="stars" id="rating-stars">
+                                    <i class="far fa-star" data-rating="1"></i>
+                                    <i class="far fa-star" data-rating="2"></i>
+                                    <i class="far fa-star" data-rating="3"></i>
+                                    <i class="far fa-star" data-rating="4"></i>
+                                    <i class="far fa-star" data-rating="5"></i>
+                                </div>
+                                <span class="rating-text" id="rating-text">Click to rate</span>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Experience Questions -->
+                        <div class="form-group">
+                            <label>How was the quiz difficulty level?</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="difficulty" value="too-easy">
+                                    <span>Too Easy</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="difficulty" value="just-right">
+                                    <span>Just Right</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="difficulty" value="too-hard">
+                                    <span>Too Hard</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>How was the timing system?</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="timing" value="helpful">
+                                    <span>Very Helpful</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="timing" value="okay">
+                                    <span>Okay</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="timing" value="annoying">
+                                    <span>Annoying</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>How was the user interface?</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="ui" value="excellent">
+                                    <span>Excellent</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="ui" value="good">
+                                    <span>Good</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="ui" value="needs-improvement">
+                                    <span>Needs Improvement</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Text Feedback -->
+                        <div class="form-group">
+                            <label for="detailed-feedback-text">What specific aspects did you like or dislike?</label>
+                            <textarea id="detailed-feedback-text" name="detailedFeedback" rows="4" 
+                                placeholder="Please share your thoughts about the quiz experience, timing system, interface, or any suggestions for improvement..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="suggestions">Any suggestions for improvement?</label>
+                            <textarea id="suggestions" name="suggestions" rows="3" 
+                                placeholder="What would you like to see improved or added to make your experience better?"></textarea>
+                        </div>
+
+                        <!-- Contact Preference -->
+                        <div class="form-group">
+                            <label>Would you like us to follow up on your feedback?</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="followup" value="yes">
+                                    <span>Yes, I'd like updates</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="followup" value="no">
+                                    <span>No, thanks</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="goBack()">
+                                <i class="fas fa-arrow-left"></i>
+                                Back
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                                Submit Feedback
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Analysis Section -->
+        <section id="ai-analysis" class="ai-analysis-section" style="display: none;">
+            <div class="container">
+                <div class="analysis-content">
+                    <div class="ai-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>AI Analysis Complete</h2>
+                    <p>Thank you for your valuable feedback! Our AI has analyzed your responses.</p>
+                    
+                    <div class="analysis-results" id="analysis-results">
+                        <!-- AI analysis will be displayed here -->
+                    </div>
+
+                    <div class="recommendations" id="recommendations">
+                        <!-- Personalized recommendations will be shown here -->
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="viewDashboard()">
+                            <i class="fas fa-chart-bar"></i>
+                            View Analytics Dashboard
+                        </button>
+                        <button class="btn-secondary" onclick="startNewFeedback()">
+                            <i class="fas fa-redo"></i>
+                            Submit Another Feedback
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Dashboard -->
+        <section id="analytics-dashboard" class="analytics-dashboard-section" style="display: none;">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>User Experience Analytics</h2>
+                    <p>Real-time insights from user feedback</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h3>Overall Satisfaction</h3>
+                        <div class="metric-value" id="overall-satisfaction">--</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Average Rating</h3>
+                        <div class="metric-value" id="average-rating">--</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Timing System Rating</h3>
+                        <div class="metric-value" id="timing-rating">--</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>UI Satisfaction</h3>
+                        <div class="metric-value" id="ui-rating">--</div>
+                    </div>
+                </div>
+
+                <div class="feedback-summary">
+                    <h3>Recent Feedback Summary</h3>
+                    <div class="feedback-list" id="feedback-list">
+                        <!-- Recent feedback will be displayed here -->
+                    </div>
+                </div>
+
+                <div class="dashboard-actions">
+                    <button class="btn-primary" onclick="exportData()">
+                        <i class="fas fa-download"></i>
+                        Export Analytics Data
+                    </button>
+                    <button class="btn-secondary" onclick="backToMoodChecker()">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Mood Checker
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Mood Checker AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="mood-checker.js"></script>
+</body>
+</html>

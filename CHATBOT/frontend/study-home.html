@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Hub - Your Learning Companion</title>
+    <link rel="stylesheet" href="study-home.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Left side - Navigation Buttons -->
+            <div class="nav-left">
+                <button class="nav-btn active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" onclick="window.open('jeequiz.html', '_blank')">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Quiz</span>
+                </button>
+                <button class="nav-btn" onclick="window.open('mock-test.html', '_blank')">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Mock Test</span>
+                </button>
+                <button class="nav-btn" data-page="tracker">
+                    <i class="fas fa-chart-line"></i>
+                    <a href="question.html">Previous Question</a>
+                </button>
+                <button class="nav-btn" data-page="mood" href="mood-checker.html">
+                    <i class="fas fa-smile"></i>
+                    <span >Mood Checker</span>
+                </button>
+            </div>
+
+            <!-- Right side - Theme Toggle -->
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <!-- Hero Section with Chat Button -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Welcome to <span class="gradient-text">Study Hub</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Your comprehensive platform for competitive exam preparation and learning
+                    </p>
+                    
+                    <!-- Main Chat Button - 80% width -->
+                    <div class="chat-button-container">
+                       <a href="../frontend/newdashboad/chat.html"> Start learning </a>
+                    </div>
+                </div>
+                
+                <!-- Animated Study Cards -->
+                <div class="study-cards-container">
+                    <div class="study-card physics-card">
+                        <i class="fas fa-atom"></i>
+                        <h3>Physics</h3>
+                        <p>Master concepts with interactive learning</p>
+                    </div>
+                    <div class="study-card chemistry-card">
+                        <i class="fas fa-flask"></i>
+                        <h3>Chemistry</h3>
+                        <p>Organic, Inorganic & Physical Chemistry</p>
+                    </div>
+                    <div class="study-card math-card">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Mathematics</h3>
+                        <p>Problem solving and analytical skills</p>
+                    </div>
+                    <div class="study-card general-card">
+                        <i class="fas fa-book"></i>
+                        <h3>General Studies</h3>
+                        <p>History, Geography, Polity & more</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <h2 class="section-title">Why Choose Study Hub?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>AI-Powered Learning</h3>
+                        <p>Get personalized study plans and instant answers to your questions with our advanced AI assistant.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Progress Tracking</h3>
+                        <p>Monitor your learning journey with detailed analytics and performance insights.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community Support</h3>
+                        <p>Connect with fellow students and get guidance from successful candidates.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Friendly</h3>
+                        <p>Study anywhere, anytime with our responsive design and mobile app.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study Tips Section -->
+            <div class="study-tips-section">
+                <h2 class="section-title">Study Tips & Strategies</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Time Management</h3>
+                        <p>Create a study schedule and stick to it. Use the Pomodoro technique for focused learning.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-repeat"></i>
+                        <h3>Regular Revision</h3>
+                        <p>Revise your notes regularly using spaced repetition to improve retention.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-dumbbell"></i>
+                        <h3>Stay Healthy</h3>
+                        <p>Take breaks, exercise regularly, and maintain a healthy diet for optimal performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="content-section">
+            <div class="section-content">
+                <h2 class="section-title">Practice Quizzes</h2>
+                <p class="section-subtitle">Test your knowledge with our interactive quizzes</p>
+                <div class="quiz-grid">
+                    <div class="quiz-card">
+                        <div class="quiz-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3>JEE Physics Quiz</h3>
+                        <p>Master physics concepts with topic-wise quizzes</p>
+                        <div class="quiz-stats">
+                            <span><i class="fas fa-question"></i> 50 Questions</span>
+                            <span><i class="fas fa-clock"></i> 60 Minutes</span>
+                        </div>
+                        <button class="btn-quiz">Start Quiz</button>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>UPSC Prelims Quiz</h3>
+                        <p>Practice for civil services preliminary examination</p>
+                        <div class="quiz-stats">
+                            <span><i class="fas fa-question"></i> 100 Questions</span>
+                            <span><i class="fas fa-clock"></i> 120 Minutes</span>
+                        </div>
+                        <button class="btn-quiz">Start Quiz</button>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>GATE CSE Quiz</h3>
+                        <p>Computer science engineering questions</p>
+                        <div class="quiz-stats">
+                            <span><i class="fas fa-question"></i> 65 Questions</span>
+                            <span><i class="fas fa-clock"></i> 180 Minutes</span>
+                        </div>
+                        <button class="btn-quiz">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mock Test Section -->
+        <section id="mock" class="content-section">
+            <div class="section-content">
+                <h2 class="section-title">Mock Tests</h2>
+                <p class="section-subtitle">Simulate real exam conditions</p>
+                <div class="mock-grid">
+                    <div class="mock-card">
+                        <div class="mock-header">
+                            <h3>JEE Main Mock Test</h3>
+                            <span class="mock-badge">Popular</span>
+                        </div>
+                        <p>Full-length practice test with real exam pattern</p>
+                        <div class="mock-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>3 Hours</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-question"></i>
+                                <span>90 Questions</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.8 Rating</span>
+                            </div>
+                        </div>
+                        <button class="btn-mock">Take Test</button>
+                    </div>
+                    <div class="mock-card">
+                        <div class="mock-header">
+                            <h3>UPSC Prelims Mock</h3>
+                            <span class="mock-badge">New</span>
+                        </div>
+                        <p>Civil services practice with current affairs</p>
+                        <div class="mock-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>2 Hours</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-question"></i>
+                                <span>200 Questions</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.9 Rating</span>
+                            </div>
+                        </div>
+                        <button class="btn-mock">Take Test</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tracker Section -->
+        <section id="tracker" class="content-section">
+            <div class="section-content">
+                <h2 class="section-title">Progress Tracker</h2>
+                <p class="section-subtitle">Monitor your preparation journey</p>
+                <div class="tracker-dashboard">
+                    <div class="tracker-card">
+                        <h3>Study Hours</h3>
+                        <div class="progress-circle">
+                            <div class="progress-ring">
+                                <svg class="progress-ring-svg" width="120" height="120">
+                                    <circle class="progress-ring-circle" stroke="#3b82f6" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                </svg>
+                                <div class="progress-text">75%</div>
+                            </div>
+                        </div>
+                        <p>This week: 35 hours</p>
+                    </div>
+                    <div class="tracker-card">
+                        <h3>Quiz Performance</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 68%"></div>
+                            </div>
+                            <span class="progress-label">68% Average</span>
+                        </div>
+                        <p>Last 10 quizzes</p>
+                    </div>
+                    <div class="tracker-card">
+                        <h3>Topics Covered</h3>
+                        <div class="topics-list">
+                            <div class="topic-item completed">
+                                <i class="fas fa-check"></i>
+                                <span>Physics</span>
+                            </div>
+                            <div class="topic-item completed">
+                                <i class="fas fa-check"></i>
+                                <span>Chemistry</span>
+                            </div>
+                            <div class="topic-item in-progress">
+                                <i class="fas fa-clock"></i>
+                                <span>Mathematics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mood Checker Section -->
+        <section id="mood" class="content-section">
+            <div class="section-content">
+                <h2 class="section-title">Mood Checker</h2>
+                <p class="section-subtitle">Track your mental well-being</p>
+                <div class="mood-container">
+                    <div class="mood-selector">
+                        <h3>How are you feeling today?</h3>
+                        <div class="mood-options">
+                            <button class="mood-btn" data-mood="excellent">
+                                <i class="fas fa-smile-beam"></i>
+                                <span>Excellent</span>
+                            </button>
+                            <button class="mood-btn" data-mood="good">
+                                <i class="fas fa-smile"></i>
+                                <span>Good</span>
+                            </button>
+                            <button class="mood-btn" data-mood="okay">
+                                <i class="fas fa-meh"></i>
+                                <span>Okay</span>
+                            </button>
+                            <button class="mood-btn" data-mood="stressed">
+                                <i class="fas fa-frown"></i>
+                                <span>Stressed</span>
+                            </button>
+                            <button class="mood-btn" data-mood="overwhelmed">
+                                <i class="fas fa-sad-tear"></i>
+                                <span>Overwhelmed</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mood-tips">
+                        <h3>Wellness Tips</h3>
+                        <div class="tip-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <p>Take regular breaks every 45 minutes</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-heart"></i>
+                            <p>Practice deep breathing exercises</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-dumbbell"></i>
+                            <p>Include physical activity in your routine</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Study Hub</h3>
+                <p>Your comprehensive platform for competitive exam preparation and learning.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#quiz">Quiz</a></li>
+                    <li><a href="#mock">Mock Tests</a></li>
+                    <li><a href="#tracker">Tracker</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Study Materials</a></li>
+                    <li><a href="#">Previous Papers</a></li>
+                    <li><a href="#">Syllabus</a></li>
+                    <li><a href="#">Tips & Tricks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Study Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="study-home.js"></script>
+</body>
+</html>

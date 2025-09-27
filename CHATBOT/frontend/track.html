@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz with Timer & Analysis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+    }
+    .quiz-container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 8px
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      max-width: 600px;
+      margin: auto;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question h3 {
+      margin-bottom: 10px;
+    }
+    .timer {
+      font-size: 18px;
+      color: green;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .btn {
+      background-color: #007bff;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin-top: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      font-size: 18px;
+      margin-top: 20px;
+      background-color: #e9f7ef;
+      border: 1px solid #28a745;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    .result strong {
+      color: #28a745;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <div class="timer" id="timer">Time: 00:00</div>
+    
+    <form id="quizForm">
+      <div class="question">
+        <h3>1. What is the capital of France?</h3>
+        <label><input type="radio" name="q1" value="Paris"> Paris</label><br>
+        <label><input type="radio" name="q1" value="London"> London</label><br>
+        <label><input type="radio" name="q1" value="Rome"> Rome</label><br>
+      </div>
+
+      <div class="question">
+        <h3>2. Which planet is known as the Red Planet?</h3>
+        <label><input type="radio" name="q2" value="Mars"> Mars</label><br>
+        <label><input type="radio" name="q2" value="Jupiter"> Jupiter</label><br>
+        <label><input type="radio" name="q2" value="Venus"> Venus</label><br>
+      </div>
+
+      <div class="question">
+        <h3>3. What is 5 + 7?</h3>
+        <label><input type="radio" name="q3" value="12"> 12</label><br>
+        <label><input type="radio" name="q3" value="10"> 10</label><br>
+        <label><input type="radio" name="q3" value="13"> 13</label><br>
+      </div>
+
+      <button type="submit" class="btn">Submit Quiz</button>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    let startTime;
+    let timerInterval;
+
+    // Start the timer on page load
+    window.onload = () => {
+      startTime = Date.now();
+      timerInterval = setInterval(updateTimer, 1000);
+    };
+
+    function updateTimer() {
+      const currentTime = Date.now();
+      const elapsed = currentTime - startTime;
+
+      const seconds = Math.floor(elapsed / 1000) % 60;
+      const minutes = Math.floor(elapsed / 1000 / 60);
+
+      document.getElementById("timer").innerText =
+        `Time: ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    document.getElementById("quizForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearInterval(timerInterval); // stop the timer
+
+      const endTime = Date.now();
+      const timeTaken = Math.floor((endTime - startTime) / 1000); // in seconds
+
+      // Get answers
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+      const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+      const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+
+      let score = 0;
+      let total = 3;
+
+      if (q1 === "Paris") score++;
+      if (q2 === "Mars") score++;
+      if (q3 === "12") score++;
+
+      const percentage = ((score / total) * 100).toFixed(2);
+      const minutes = Math.floor(timeTaken / 60);
+      const seconds = timeTaken % 60;
+
+      document.getElementById("result").innerHTML = `
+        <strong>Quiz Analysis:</strong><br><br>
+        ✅ Correct Answers: ${score} / ${total} <br>
+        📊 Score: <strong>${percentage}%</strong><br>
+        ⏱️ Time Taken: ${String(minutes).padStart(2, '0')} min ${String(seconds).padStart(2, '0')} sec
+      `;
+    });
+  </script>
+</body>
+</html>

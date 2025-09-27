@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Prep Chatbot</title>
+    <link rel="stylesheet" href="../newdashboad/chatboat.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1>India Exam Prep Chatbot</h1>
+            <div class="exam-select">
+                <label for="exam">Exam:</label>
+                <select id="exam">
+                    <option value="JEE" selected>JEE</option>
+                    <option value="UPSC">UPSC</option>
+                    <option value="GATE">GATE</option>
+                    <option value="AMCAT">AMCAT</option>
+                </select>
+                <label for="ai-toggle" style="margin-left:10px;color:#94a3b8;font-size:14px;">AI</label>
+                <input id="ai-toggle" type="checkbox" aria-label="Use AI responses">
+                <div id="ai-status" style="margin-left:5px;font-size:12px;color:#22c55e;"></div>
+            </div>
+        </header>
+
+        <main class="chat-container" id="chat-container" aria-live="polite"></main>
+
+        <form id="chat-form" class="chat-input" autocomplete="off">
+            <input id="user-input" type="text" placeholder="Ask a question about syllabus, pattern, dates, tips..." aria-label="Your message" required>
+            <button type="submit" id="send-btn" aria-label="Send">Send</button>
+        </form>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>
+
+

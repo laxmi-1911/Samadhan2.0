@@ -1,0 +1,162 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#06b6d4;
+  --muted:#94a3b8;
+  --bubble-user:#0ea5a4;
+  --bubble-bot:#111827;
+  --glass: rgba(255,255,255,0.03);
+  --radius:14px;
+  --max-width:900px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#071124 0%, #041023 100%);color:#e6eef6}
+.app{
+  max-width:var(--max-width);
+  margin:18px auto;
+  display:flex;
+  flex-direction:column;
+  height:calc(100vh - 36px);
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* header */
+.app-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 16px;
+  background:var(--glass);
+  border-bottom:1px solid rgba(255,255,255,0.02);
+}
+.header-left{display:flex; gap:12px; align-items:center}
+.header-controls{display:flex; gap:8px; align-items:center}
+.logo{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.app-header h1{font-size:1.05rem;margin:0}
+.sub{margin:0;color:var(--muted);font-size:0.8rem}
+.exam-selector{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--muted);
+  padding:8px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:0.85rem;
+}
+.exam-selector:hover{border-color:var(--accent);color:white}
+.clear-btn{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:8px 10px;border-radius:10px;cursor:pointer}
+.clear-btn:hover{border-color:var(--accent);color:white}
+
+/* quick actions */
+.quick-actions{
+  display:flex;
+  gap:8px;
+  padding:12px 16px;
+  background:rgba(255,255,255,0.01);
+  border-bottom:1px solid rgba(255,255,255,0.02);
+  flex-wrap:wrap;
+}
+.quick-btn{
+  background:linear-gradient(180deg, rgba(6,182,212,0.1), rgba(6,182,212,0.05));
+  border:1px solid rgba(6,182,212,0.2);
+  color:var(--accent);
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:0.8rem;
+  transition:all 0.2s;
+}
+.quick-btn:hover{
+  background:linear-gradient(180deg, rgba(6,182,212,0.2), rgba(6,182,212,0.1));
+  border-color:var(--accent);
+  transform:translateY(-1px);
+}
+
+/* chat area */
+.chat-area{
+  flex:1 1 auto;
+  padding:16px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  scroll-behavior:smooth;
+  background-image: radial-gradient(rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* message bubbles */
+.msg {
+  display:flex;
+  gap:10px;
+  align-items:flex-end;
+  max-width:80%;
+}
+.msg .bubble{
+  padding:10px 14px;
+  border-radius:14px;
+  line-height:1.35;
+  box-shadow: 0 4px 14px rgba(2,6,23,0.6);
+  font-size:0.95rem;
+}
+.msg.bot{align-self:flex-start}
+.msg.bot .bubble{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+  color:#e6eef6;
+  border-top-left-radius:6px;
+}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg.user .bubble{
+  background:var(--bubble-user);
+  color:#042022;
+  border-top-right-radius:6px;
+}
+
+/* meta */
+.meta{font-size:0.72rem;color:var(--muted);margin-top:6px;}
+
+/* composer */
+.composer{
+  display:flex;
+  gap:8px;
+  padding:10px;
+  border-top:1px solid rgba(255,255,255,0.02);
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+}
+.input{
+  flex:1;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.03);
+  background:transparent;
+  color:inherit;
+  outline:none;
+  font-size:0.95rem;
+}
+.input::placeholder{color:var(--muted)}
+.send{
+  background:linear-gradient(180deg,var(--accent), #0891b2);
+  border:none;
+  padding:10px 14px;
+  border-radius:12px;
+  color:#021012;
+  font-weight:600;
+  cursor:pointer;
+}
+.send:disabled{opacity:0.5;cursor:not-allowed}
+.attach{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+/* small screens adjustments */
+@media (max-width:640px){
+  :root{--max-width:100%}
+  .logo{width:40px;height:40px}
+  .app{height:100vh;border-radius:0;margin:0}
+  .msg{max-width:92%}
+}

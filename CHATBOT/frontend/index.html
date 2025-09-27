@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamPrep Hub - Your Competitive Exam Companion</title>
+    <link rel="stylesheet" href="home.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Left side - Navigation Buttons -->
+            <div class="nav-left">
+                <button class="nav-btn active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" data-page="quiz">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Quiz</span>
+                </button>
+                <button class="nav-btn" data-page="mock">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Mock Test</span>
+                </button>
+                <button class="nav-btn" data-page="tracker">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tracker</span>
+                </button>
+                <button class="nav-btn" data-page="mood">
+                    <i class="fas fa-smile"></i>
+                    <span>Mood Checker</span>
+                </button>
+            </div>
+
+            <!-- Right side - Theme Toggle -->
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Welcome to <span class="gradient-text">ExamPrep Hub</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Your comprehensive companion for Indian competitive exams
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="openChatbot()">
+                            <i class="fas fa-robot"></i>
+                            Start Chatting
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToFeatures()">
+                            <i class="fas fa-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-cards">
+                        <div class="card jee-card">
+                            <i class="fas fa-atom"></i>
+                            <span>JEE</span>
+                        </div>
+                        <div class="card upsc-card">
+                            <i class="fas fa-landmark"></i>
+                            <span>UPSC</span>
+                        </div>
+                        <div class="card gate-card">
+                            <i class="fas fa-cogs"></i>
+                            <span>GATE</span>
+                        </div>
+                        <div class="card amcat-card">
+                            <i class="fas fa-briefcase"></i>
+                            <span>AMCAT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section" id="features">
+                <h2 class="section-title">Why Choose ExamPrep Hub?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>AI-Powered Assistance</h3>
+                        <p>Get instant, accurate answers to your exam-related questions with our advanced AI chatbot.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Progress Tracking</h3>
+                        <p>Monitor your preparation progress with detailed analytics and performance insights.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Comprehensive Resources</h3>
+                        <p>Access syllabus, patterns, books, and strategies for all major Indian competitive exams.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community Support</h3>
+                        <p>Connect with fellow aspirants and get guidance from successful candidates.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="content-section">
+            <div class="section-content">
+                <h2 class="section-title">Practice Quizzes</h2>
+                <p class="section-subtitle">Test your knowledge with our interactive quizzes</p>
+                <div class="quiz-grid">
+                    <div class="quiz-card">
+                        <i class="fas fa-atom"></i>
+                        <h3>JEE Physics</h3>
+                        <p>Master physics concepts with topic-wise quizzes</p>
+                        <button class="btn-quiz">Start Quiz</button>
+                    </div>
+                    <div class="quiz-card">
+                        <i class="fas fa-landmark"></i>
+                        <h3>UPSC Prelims</h3>
+                        <p>Practice for civil services preliminary examination</p>
+                        <button class="btn-quiz">Start Quiz</button>
+                    </div>
+                    <div class="quiz-card">
+                        <i class="fas fa-cogs"></i>
+                        <h3>GATE CSE</h3>
+                        <p>Computer science engineering questions</p>
+                        <button class="btn-quiz">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mock Test Section -->
+        <section id="mock" class="content-section">
+            <div class="section-content">
+                <h2 class="section-title">Mock Tests</h2>
+                <p class="section-subtitle">Simulate real exam conditions</p>
+                <div class="mock-grid">
+                    <div class="mock-card">
+                        <h3>JEE Main Mock</h3>
+                        <p>Full-length practice test</p>
+                        <div class="mock-info">
+                            <span><i class="fas fa-clock"></i> 3 Hours</span>
+                            <span><i class="fas fa-question"></i> 90 Questions</span>
+                        </div>
+                        <button class="btn-mock">Take Test</button>
+                    </div>
+                    <div class="mock-card">
+                        <h3>UPSC Prelims Mock</h3>
+                        <p>Civil services practice</p>
+                        <div class="mock-info">
+                            <span><i class="fas fa-clock"></i> 2 Hours</span>
+                            <span><i class="fas fa-question"></i> 200 Questions</span>
+                        </div>
+                        <button class="btn-mock">Take Test</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tracker Section -->
+        <section id="tracker" class="content-section">
+            <div class="section-content">
+                <h2 class="section-title">Progress Tracker</h2>
+                <p class="section-subtitle">Monitor your preparation journey</p>
+                <div class="tracker-dashboard">
+                    <div class="tracker-card">
+                        <h3>Study Hours</h3>
+                        <div class="progress-circle">
+                            <span class="progress-value">75%</span>
+                        </div>
+                        <p>This week: 35 hours</p>
+                    </div>
+                    <div class="tracker-card">
+                        <h3>Quiz Performance</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 68%"></div>
+                        </div>
+                        <p>Average Score: 68%</p>
+                    </div>
+                    <div class="tracker-card">
+                        <h3>Topics Covered</h3>
+                        <div class="topics-list">
+                            <span class="topic completed">Physics</span>
+                            <span class="topic completed">Chemistry</span>
+                            <span class="topic in-progress">Mathematics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mood Checker Section -->
+        <section id="mood" class="content-section">
+            <div class="section-content">
+                <h2 class="section-title">Mood Checker</h2>
+                <p class="section-subtitle">Track your mental well-being during preparation</p>
+                <div class="mood-container">
+                    <div class="mood-selector">
+                        <h3>How are you feeling today?</h3>
+                        <div class="mood-options">
+                            <button class="mood-btn" data-mood="excellent">
+                                <i class="fas fa-smile-beam"></i>
+                                <span>Excellent</span>
+                            </button>
+                            <button class="mood-btn" data-mood="good">
+                                <i class="fas fa-smile"></i>
+                                <span>Good</span>
+                            </button>
+                            <button class="mood-btn" data-mood="okay">
+                                <i class="fas fa-meh"></i>
+                                <span>Okay</span>
+                            </button>
+                            <button class="mood-btn" data-mood="stressed">
+                                <i class="fas fa-frown"></i>
+                                <span>Stressed</span>
+                            </button>
+                            <button class="mood-btn" data-mood="overwhelmed">
+                                <i class="fas fa-sad-tear"></i>
+                                <span>Overwhelmed</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mood-tips">
+                        <h3>Wellness Tips</h3>
+                        <div class="tip-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <p>Take regular breaks every 45 minutes</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-heart"></i>
+                            <p>Practice deep breathing exercises</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-dumbbell"></i>
+                            <p>Include physical activity in your routine</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 ExamPrep Hub. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="home.js"></script>
+</body>
+</html>
+
+
+
